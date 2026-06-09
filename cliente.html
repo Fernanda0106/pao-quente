@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🥖 Padaria Pão Quente</h1>
+    <p>Área do Cliente</p>
+</header>
+
+<main>
+
+    <section>
+        <h2>Catálogo de Produtos</h2>
+
+        <div class="produtos-grid">
+
+            <div class="produto">
+                <img src="imagens/pao-frances.jpg" alt="Pão Francês">
+                <h3>Pão Francês</h3>
+                <p>R$ 1,00</p>
+            </div>
+
+            <div class="produto">
+                <img src="imagens/pao-integral.jpg" alt="Pão Integral">
+                <h3>Pão Integral</h3>
+                <p>R$ 1,50</p>
+            </div>
+
+            <div class="produto">
+                <img src="imagens/bolo-chocolate.jpg" alt="Bolo Chocolate">
+                <h3>Bolo de Chocolate</h3>
+                <p>R$ 35,00</p>
+            </div>
+
+            <div class="produto">
+                <img src="imagens/bolo-cenoura.jpg" alt="Bolo Cenoura">
+                <h3>Bolo de Cenoura</h3>
+                <p>R$ 30,00</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+
+        <h2>Nova Encomenda</h2>
+
+        <input type="text" id="nome" placeholder="Nome">
+
+        <input
+            type="tel"
+            id="telefone"
+            placeholder="Telefone"
+            maxlength="11"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+        >
+<label>Data de Retirada</label>
+
+        <input
+         type="date"
+         id="data">
+
+        <select id="produto">
+            <option value="">Selecione um produto</option>
+            <option>Pão Francês</option>
+            <option>Pão Integral</option>
+            <option>Bolo de Chocolate</option>
+            <option>Bolo de Cenoura</option>
+        </select>
+
+        <input
+            type="number"
+            id="quantidade"
+            placeholder="Quantidade"
+            min="1"
+        >
+
+        <button onclick="criarPedido()">
+            Fazer Encomenda
+        </button>
+
+    </section>
+    <section>
+
+    <h2>Minhas Encomendas</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Data de Retirada</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaPedidosCliente">
+
+        </tbody>
+    </table>
+
+</section>
+
+</main>
+
+<script src="cliente.js"></script>
+
+</body>
+</html>

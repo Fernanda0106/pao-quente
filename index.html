@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pão Quente Encomendas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🥖 Padaria Pão Quente</h1>
+        <p>Sistema de Encomendas Online</p>
+    </header>
+
+    <main>
+
+        <section class="catalogo">
+            <h2>Catálogo de Produtos</h2>
+
+            <div class="produtos-grid">
+                <div class="produto">
+                    <h3>Pão Francês</h3>
+                    <p>R$ 1,00</p>
+                </div>
+
+                <div class="produto">
+                    <h3>Pão Integral</h3>
+                    <p>R$ 1,50</p>
+                </div>
+
+                <div class="produto">
+                    <h3>Bolo de Chocolate</h3>
+                    <p>R$ 35,00</p>
+                </div>
+
+                <div class="produto">
+                    <h3>Bolo de Cenoura</h3>
+                    <p>R$ 30,00</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pedido">
+            <h2>Nova Encomenda</h2>
+
+            <input type="text" id="nome" placeholder="Nome do cliente">
+
+<input
+    type="tel"
+    id="telefone"
+    placeholder="Telefone"
+    maxlength="11"
+    oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+>
+
+<input
+    type="number"
+    id="quantidade"
+    placeholder="Quantidade"
+    min="1"
+    step="1"
+>
+            <input type="date" id="data">
+
+            <select id="produto">
+                <option value="">Selecione um produto</option>
+                <option>Pão Francês</option>
+                <option>Pão Integral</option>
+                <option>Bolo de Chocolate</option>
+                <option>Bolo de Cenoura</option>
+            </select>
+
+
+            <button onclick="adicionarPedido()">
+                Registrar Encomenda
+            </button>
+        </section>
+
+        <section class="pedidos">
+            <h2>Pedidos Recebidos</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Telefone</th>
+                        <th>Produto</th>
+                        <th>Qtd</th>
+                        <th>Retirada</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaPedidos">
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
