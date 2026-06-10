@@ -1,10 +1,73 @@
+function carregarCatalogo() {
+
+    const produtos =
+        JSON.parse(localStorage.getItem("produtos")) || [];
+
+    const catalogo =
+        document.getElementById("catalogoProdutos");
+
+    catalogo.innerHTML = "";
+
+    produtos.forEach(produto => {
+
+        catalogo.innerHTML += `
+            <div class="produto">
+
+                <img
+                    src="${produto.imagem}"
+                    alt="${produto.nome}"
+                >
+
+                <h3>${produto.nome}</h3>
+
+                <p>
+                    R$ ${Number(produto.preco).toFixed(2)}
+                </p>
+
+            </div>
+        `;
+    });
+
+}
+
+function carregarSelectProdutos() {
+
+    const produtos =
+        JSON.parse(localStorage.getItem("produtos")) || [];
+
+    const select =
+        document.getElementById("produto");
+
+    select.innerHTML =
+        '<option value="">Selecione um produto</option>';
+
+    produtos.forEach(produto => {
+
+        select.innerHTML += `
+            <option value="${produto.nome}">
+                ${produto.nome}
+            </option>
+        `;
+    });
+
+}
+
 function criarPedido() {
 
-    const nome = document.getElementById("nome").value;
-    const telefone = document.getElementById("telefone").value;
-    const data = document.getElementById("data").value;
-    const produto = document.getElementById("produto").value;
-    const quantidade = document.getElementById("quantidade").value;
+    const nome =
+        document.getElementById("nome").value;
+
+    const telefone =
+        document.getElementById("telefone").value;
+
+    const data =
+        document.getElementById("data").value;
+
+    const produto =
+        document.getElementById("produto").value;
+
+    const quantidade =
+        document.getElementById("quantidade").value;
 
     if (
         nome === "" ||
@@ -13,6 +76,7 @@ function criarPedido() {
         produto === "" ||
         quantidade === ""
     ) {
+
         alert("Preencha todos os campos.");
         return;
     }
@@ -32,8 +96,8 @@ function criarPedido() {
     localStorage.setItem(
         "pedidos",
         JSON.stringify(pedidos)
-
     );
+
     carregarPedidos();
 
     alert("Pedido realizado com sucesso!");
@@ -44,6 +108,7 @@ function criarPedido() {
     document.getElementById("produto").value = "";
     document.getElementById("quantidade").value = "";
 }
+
 function carregarPedidos() {
 
     const pedidos =
@@ -67,4 +132,12 @@ function carregarPedidos() {
     });
 
 }
+function logout() {
+
+    window.location.href = "login.html";
+
+}
+
+carregarCatalogo();
+carregarSelectProdutos();
 carregarPedidos();

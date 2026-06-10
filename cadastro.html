@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Padaria Pão Quente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <div class="login-container">
+        <div class="login-box">
+ 
+            <h1>🥖 Pão Quente</h1>
+            <p>Criar nova conta</p>
+ 
+            <input
+                type="text"
+                id="nome"
+                placeholder="Nome completo"
+            >
+ 
+            <input
+                type="text"
+                id="usuario"
+                placeholder="Usuário"
+            >
+ 
+            <input
+                type="tel"
+                id="telefone"
+                placeholder="Telefone (ex: 48999999999)"
+            >
+ 
+            <input
+                type="password"
+                id="senha"
+                placeholder="Senha"
+            >
+ 
+            <input
+                type="password"
+                id="confirmarSenha"
+                placeholder="Confirmar senha"
+            >
+ 
+            <button onclick="cadastrar()">
+                Cadastrar
+            </button>
+ 
+            <p class="info-login">
+                Já tem uma conta? <a href="login.html" style="color:#d2691e;">Faça login</a>
+            </p>
+ 
+        </div>
+    </div>
+ 
+    <footer>
+        <p>Sistema de Encomendas - Padaria Pão Quente</p>
+    </footer>
+ 
+    <script src="script.js"></script>
+    <script>
+        function cadastrar() {
+            const nome = document.getElementById('nome').value.trim();
+            const usuario = document.getElementById('usuario').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+            const senha = document.getElementById('senha').value;
+            const confirmarSenha = document.getElementById('confirmarSenha').value;
+ 
+            if (!nome || !usuario || !telefone || !senha || !confirmarSenha) {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+ 
+            if (senha !== confirmarSenha) {
+                alert('As senhas não coincidem. Tente novamente.');
+                return;
+            }
+ 
+            // Verifica se usuário já existe
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            const existe = usuarios.find(u => u.usuario === usuario);
+            if (existe) {
+                alert('Esse nome de usuário já está em uso. Escolha outro.');
+                return;
+            }
+ 
+            // Salva novo usuário
+            usuarios.push({ nome, usuario, telefone, senha, perfil: 'cliente' });
+            localStorage.setItem('usuarios', JSON.stringify(usuarios));
+ 
+            alert('Cadastro realizado com sucesso! Faça login para continuar.');
+            window.location.href = 'login.html';
+        }
+    </script>
+ 
+</body>
+</html>

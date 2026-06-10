@@ -23,12 +23,17 @@ const produtosPadrao = [
     }
 ];
 
-if (!localStorage.getItem("produtos")) {
+const produtosSalvos =
+    JSON.parse(localStorage.getItem("produtos"));
+
+if (!produtosSalvos || produtosSalvos.length === 0) {
 
     localStorage.setItem(
         "produtos",
         JSON.stringify(produtosPadrao)
     );
+
+
 
 }
 
@@ -109,6 +114,10 @@ function alterarStatus(indice, novoStatus) {
 }
 
 function excluirPedido(indice) {
+
+    if (!confirm("Deseja realmente excluir este pedido?")) {
+        return;
+    }
 
     const pedidos =
         JSON.parse(localStorage.getItem("pedidos")) || [];
@@ -215,9 +224,15 @@ function adicionarProduto() {
     document.getElementById("imagemProduto").value = "";
 
     carregarProdutos();
+
+    alert("Produto cadastrado com sucesso!");
 }
 
 function excluirProduto(indice) {
+
+    if (!confirm("Deseja realmente excluir este produto?")) {
+        return;
+    }
 
     const produtos =
         JSON.parse(localStorage.getItem("produtos")) || [];
@@ -271,6 +286,11 @@ function editarProduto(indice) {
     );
 
     carregarProdutos();
+}
+function logout() {
+
+    window.location.href = "login.html";
+
 }
 
 carregarPedidos();

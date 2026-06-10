@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha - Padaria Pão Quente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <div class="login-container">
+        <div class="login-box">
+ 
+            <h1>🥖 Pão Quente</h1>
+            <p>Redefinir senha</p>
+ 
+            <!-- Passo 1: informar usuário -->
+            <div id="passo1">
+                <p class="info-login" style="margin-bottom:15px; font-size:13px; color:#555;">
+                    Informe seu usuário e telefone cadastrado para redefinir sua senha.
+                </p>
+ 
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Usuário"
+                >
+ 
+                <input
+                    type="tel"
+                    id="telefone"
+                    placeholder="Telefone cadastrado"
+                >
+ 
+                <button onclick="verificarUsuario()">
+                    Verificar
+                </button>
+            </div>
+ 
+            <!-- Passo 2: nova senha (oculto inicialmente) -->
+            <div id="passo2" style="display:none;">
+                <p class="info-login" style="margin-bottom:15px; font-size:13px; color:#555;">
+                    Usuário verificado! Agora defina sua nova senha.
+                </p>
+ 
+                <input
+                    type="password"
+                    id="novaSenha"
+                    placeholder="Nova senha"
+                >
+ 
+                <input
+                    type="password"
+                    id="confirmarNovaSenha"
+                    placeholder="Confirmar nova senha"
+                >
+ 
+                <button onclick="redefinirSenha()">
+                    Salvar nova senha
+                </button>
+            </div>
+ 
+            <p class="info-login" style="margin-top:15px;">
+                Lembrou a senha? <a href="login.html" style="color:#d2691e;">Voltar ao login</a>
+            </p>
+ 
+        </div>
+    </div>
+ 
+    <footer>
+        <p>Sistema de Encomendas - Padaria Pão Quente</p>
+    </footer>
+ 
+    <script src="script.js"></script>
+    <script>
+        let usuarioEncontrado = null;
+ 
+        function verificarUsuario() {
+            const usuario = document.getElementById('usuario').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+ 
+            if (!usuario || !telefone) {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+ 
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            const encontrado = usuarios.find(u => u.usuario === usuario && u.telefone === telefone);
+ 
+            if (!encontrado) {
+                alert('Usuário ou telefone não encontrado. Verifique os dados e tente novamente.');
+                return;
+            }
+ 
+            usuarioEncontrado = encontrado;
+            document.getElementById('passo1').style.display = 'none';
+            document.getElementById('passo2').style.display = 'block';
+        }
+ 
+        function redefinirSenha() {
+            const novaSenha = document.getElementById('novaSenha').value;
+            const confirmarNovaSenha = document.getElementById('confirmarNovaSenha').value;
+ 
+            if (!novaSenha || !confirmarNovaSenha) {
+                alert('Por favor, preencha os dois campos de senha.');
+                return;
+            }
+ 
+            if (novaSenha !== confirmarNovaSenha) {
+                alert('As senhas não coincidem. Tente novamente.');
+                return;
+            }
+ 
+            const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+            const index = usuarios.findIndex(u => u.usuario === usuarioEncontrado.usuario);
+            usuarios[index].senha = novaSenha;
+            localStorage.setItem('usuarios', JSON.stringify(usuarios));
+ 
+            alert('Senha redefinida com sucesso! Faça login com sua nova senha.');
+            window.location.href = 'login.html';
+        }
+    </script>
+ 
+</body>
+</html>
+ 

@@ -5,7 +5,7 @@
 }
 
 body{
-    font-family: Arial, sans-serif;
+    font-family:Arial, sans-serif;
     background:#f4f4f4;
     color:#333;
 }
@@ -15,6 +15,13 @@ header{
     color:white;
     text-align:center;
     padding:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+header button{
+    width:auto;
+    margin-top:10px;
+    padding:8px 20px;
 }
 
 main{
@@ -46,6 +53,20 @@ h2{
     border-radius:8px;
     padding:15px;
     text-align:center;
+    transition:0.3s;
+}
+
+.produto:hover{
+    transform:translateY(-5px);
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.produto img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:8px;
+    margin-bottom:10px;
 }
 
 .produto h3{
@@ -70,10 +91,11 @@ button{
     border-radius:5px;
     cursor:pointer;
     font-size:16px;
+    transition:0.3s;
 }
 
 button:hover{
-    opacity:0.9;
+    background:#b85a18;
 }
 
 table{
@@ -91,6 +113,14 @@ td{
 th{
     background:#d2691e;
     color:white;
+}
+
+tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+tr:hover{
+    background:#f1f1f1;
 }
 
 .login-container{
@@ -124,10 +154,10 @@ th{
     font-size:12px;
     color:gray;
 }
-.produto img{
-    width:100%;
-    height:160px;
-    object-fit:cover;
-    border-radius:8px;
-    margin-bottom:10px;
+
+footer{
+    text-align:center;
+    padding:15px;
+    color:#666;
+    font-size:14px;
 }
