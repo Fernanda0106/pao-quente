@@ -87,7 +87,7 @@
             }
  
             // Salva novo usuário
-            usuarios.push({ nome, usuario, telefone, senha, perfil: 'cliente' });
+            usuarios.push({ nome, usuario, telefone, senha, tipo: 'cliente' });
             localStorage.setItem('usuarios', JSON.stringify(usuarios));
  
             alert('Cadastro realizado com sucesso! Faça login para continuar.');
