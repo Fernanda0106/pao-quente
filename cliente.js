@@ -1,3 +1,43 @@
+// ======================
+// PRODUTOS PADRÃO
+// ======================
+
+const produtosPadrao = [
+    {
+        nome: "Pão Francês",
+        preco: 1.00,
+        imagem: "imagens/pao-frances.jpg"
+    },
+    {
+        nome: "Pão Integral",
+        preco: 1.50,
+        imagem: "imagens/pao-integral.jpg"
+    },
+    {
+        nome: "Bolo de Chocolate",
+        preco: 35.00,
+        imagem: "imagens/bolo-chocolate.jpg"
+    },
+    {
+        nome: "Bolo de Cenoura",
+        preco: 30.00,
+        imagem: "imagens/bolo-cenoura.jpg"
+    }
+];
+
+if (!localStorage.getItem("produtos")) {
+
+    localStorage.setItem(
+        "produtos",
+        JSON.stringify(produtosPadrao)
+    );
+
+}
+
+// ======================
+// CATÁLOGO
+// ======================
+
 function carregarCatalogo() {
 
     const produtos =
@@ -30,6 +70,10 @@ function carregarCatalogo() {
 
 }
 
+// ======================
+// SELECT DE PRODUTOS
+// ======================
+
 function carregarSelectProdutos() {
 
     const produtos =
@@ -51,6 +95,10 @@ function carregarSelectProdutos() {
     });
 
 }
+
+// ======================
+// PEDIDOS
+// ======================
 
 function criarPedido() {
 
@@ -132,11 +180,20 @@ function carregarPedidos() {
     });
 
 }
+
+// ======================
+// LOGOUT
+// ======================
+
 function logout() {
 
     window.location.href = "login.html";
 
 }
+
+// ======================
+// INICIALIZAÇÃO
+// ======================
 
 carregarCatalogo();
 carregarSelectProdutos();
